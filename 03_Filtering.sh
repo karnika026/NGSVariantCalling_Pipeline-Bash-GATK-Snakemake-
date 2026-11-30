@@ -40,9 +40,9 @@ set -euo pipefail
 # 1. Define input and output directories
 # ------------------------------------------------------------
 
-REF="/mnt/c/Users/kas2071/Desktop/figures/tmp/Referencefile/chr22.fa"
+REF="/mnt/c/Users/Desktop/figures/tmp/Referencefile/chr22.fa"
 
-RESULTS="/mnt/c/Users/kas2071/Desktop/figures/tmp/results"
+RESULTS="/mnt/c/Users/Desktop/figures/tmp/results"
 
 # Input VCF files
 SNP_VCF="$RESULTS/raw_variants_snp.vcf"

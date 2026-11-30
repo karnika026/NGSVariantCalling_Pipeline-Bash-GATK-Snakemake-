@@ -1,4 +1,4 @@
-# VariantCalling_Pipeline(Bash-GATK-Snakemake)
+# NGSVariantCalling_Pipeline(Bash-GATK-Snakemake)
 
 ## Pipeline Summary
 

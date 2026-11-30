@@ -105,19 +105,30 @@ The annotated VCF files are also converted into tabular output using GATK Varian
 - Indel annotation table
 - Annotation summary report
 
-### 5. Snakemake Automation
+### 5. Snakemake Automation (Snakefile, config.yaml)
 
-The individual Bash scripts are being integrated into a Snakemake workflow.
+The four Bash steps are orchestrated by a Snakemake workflow, configured through config.yaml.
 
-The automation workflow will:
+Runs each step in dependency order from a single command
+Reruns only the steps whose inputs have changed
+Reads the sample name, reference, and paths from config.yaml instead of hardcoding them
 
-- Execute pipeline steps in the correct order
-- Track input and output dependencies
-- Avoid rerunning completed steps when outputs are up to date
-- Support reproducible execution
-- Organize the workflow through a central Snakefile and configuration file
 
-**Planned output:** An automated end-to-end workflow for preprocessing, variant calling, filtering, and annotation.
+Tested with Snakemake [version] on Ubuntu (WSL2), using the chromosome 22 demonstration dataset.
+
+How to Run
+Install the required tools: FastQC, BWA, SAMtools, GATK 4.6.2.0, and Snakemake.
+Place the reference genome and FASTQ files as described in config.yaml.
+Check the workflow without running it:
+snakemake -n
+Run the workflow:
+snakemake -c 4
+To rebuild everything from scratch:
+snakemake -c 4 --forceall
+
+Final outputs: filtered SNP and indel VCFs, annotated VCFs, annotation tables, and the filtering and annotation summary reports.
+
+
 
 ## Repository Structure
 

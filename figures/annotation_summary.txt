@@ -1,0 +1,93 @@
+==================================================
+             VARIANT ANNOTATION SUMMARY
+==================================================
+
+Project: VariantCalling_Pipeline_TumorNormal
+Sample: SRR1518158
+Reference genome: GRCh37 / hg19
+Chromosome: 22
+
+Annotation tool: GATK Funcotator
+Data sources: Funcotator v1.8 hg19
+Table conversion: GATK VariantsToTable
+
+--------------------------------------------------
+1. VARIANT ANNOTATION COUNTS
+--------------------------------------------------
+
+Variant Type       Input Variants       Annotated Variants
+--------------------------------------------------
+SNPs                    817                    817
+Indels                  155             To be confirmed
+--------------------------------------------------
+
+Total input variants: 972
+
+Note: SNP annotation was successfully completed for all 817 input records. Indel annotation count should be updated after verification.
+
+--------------------------------------------------
+2. ANNOTATION INFORMATION
+--------------------------------------------------
+
+The following functional annotations were generated:
+
+- Gene symbols
+- Variant classification
+- Variant type
+- Transcript information
+- Coding DNA changes
+- Protein changes
+- ClinVar annotations
+- ACMG-related annotations
+
+--------------------------------------------------
+3. TABLE CONVERSION
+--------------------------------------------------
+
+GATK VariantsToTable was used to convert annotated
+VCF files into tab-delimited tables.
+
+Extracted fields:
+
+AC           : Alternate allele count
+AN           : Total allele number
+DP           : Read depth
+AF           : Allele frequency
+FUNCOTATION  : Functional annotation information
+
+--------------------------------------------------
+4. OUTPUT FILES
+--------------------------------------------------
+
+filtered_snps_funcotated.vcf
+filtered_indels_funcotated.vcf
+output_snp.table
+output_indel.table
+annotation_summary.txt
+
+--------------------------------------------------
+5. SOFTWARE AND RESOURCES
+--------------------------------------------------
+
+GATK Funcotator
+GATK VariantsToTable
+Funcotator Data Sources v1.8 (hg19)
+Reference genome: GRCh37 / hg19
+
+--------------------------------------------------
+6. NOTES
+--------------------------------------------------
+
+- Functional annotation was performed on filtered
+  chromosome 22 variants.
+- SNPs and indels were annotated separately.
+- Annotation adds biological context but does not
+  establish pathogenicity.
+- Some variants may have unknown gene symbols or
+  no transcript annotation.
+- Genotype-level DP and GQ filters should be
+  considered when interpreting individual variants.
+
+==================================================
+              END OF SUMMARY
+==================================================

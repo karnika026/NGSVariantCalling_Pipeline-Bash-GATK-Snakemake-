@@ -1,0 +1,25 @@
+### 5. Snakemake Automation
+
+The four Bash steps are orchestrated by a Snakemake workflow (`Snakefile`, configured through `config.yaml`).
+
+Rules: [list your actual rule names in order, e.g. preprocessing → variant_calling → filtering → annotation]
+
+- Runs each step in dependency order from a single command
+- Reruns only steps whose inputs have changed
+- Takes sample name, reference, and paths from `config.yaml` rather than hardcoding them
+
+Tested with Snakemake [version] on Ubuntu (WSL2), on the chromosome 22 demonstration dataset.
+
+
+## How to Run
+
+1. Install the tools (FastQC, BWA, SAMtools, GATK 4.6.2.0, Snakemake) [or: `conda env create -f environment.yml`, if you make one]
+2. Place the reference genome and FASTQ files as described in `config.yaml`
+3. Check the workflow without running it:
+   `snakemake -n`
+4. Run it:
+   `snakemake -c 4`
+5. Rebuild everything from scratch:
+   `snakemake -c 4 --forceall`
+
+Final outputs: [list, e.g. filtered SNP/indel VCFs, annotated VCFs, annotation tables, summary reports]

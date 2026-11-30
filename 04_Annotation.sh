@@ -16,11 +16,11 @@ set -euo pipefail
 # 1. Define paths
 # ---------------------------------------------------------
 
-REF="/mnt/c/Users/kas2071/Desktop/figures/tmp/Referencefile/chr22.fa"
+REF="/mnt/c/Users/Desktop/figures/tmp/Referencefile/chr22.fa"
 
-FUNCOTATOR_DATA="/mnt/c/Users/kas2071/Desktop/figures/tmp/Referencefile/Funcotator/funcotator_dataSources.v1.8.hg19.20230908g"
+FUNCOTATOR_DATA="/mnt/c/Users/Desktop/figures/tmp/Referencefile/Funcotator/funcotator_dataSources.v1.8.hg19.20230908g"
 
-RESULTS="/mnt/c/Users/kas2071/Desktop/figures/tmp/results"
+RESULTS="/mnt/c/Users/Desktop/figures/tmp/results"
 
 # Input VCF files from Step 3: Filtering
 INPUT_SNP="${RESULTS}/analysis_ready_snps.vcf"

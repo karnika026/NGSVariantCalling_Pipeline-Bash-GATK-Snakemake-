@@ -54,7 +54,7 @@ All command-line tools were executed in a Linux environment using WSL2
 
 - Sorting and indexing BAM files
 
-2. **Variant Calling (02_VariantCalling.py)**
+2. **Variant Calling (02_VariantCalling.sh)**
 
 - Detection of somatic and germline variants
 

@@ -12,7 +12,7 @@ This repository demonstrates a modular and reproducible variant analysis workflo
 
 The long-term objective is to develop a reproducible tumor–normal variant-calling workflow capable of identifying and characterizing somatic and germline variants.
 
-The current demonstration focuses on single-sample germline variant calling using GATK HaplotypeCaller. The workflow is being developed incrementally, with Snakemake automation added after the individual pipeline steps have been implemented.
+The current demonstration focuses on single-sample germline variant calling using GATK HaplotypeCaller. The individual steps were implemented as Bash scripts and then automated end to end with Snakemake.
 
 ## Dataset Information
 

@@ -1,4 +1,4 @@
-# VariantCalling_Pipeline_TumorNormal
+# VariantCalling_Pipeline(Bash-GATK-Snakemake)
 
 ## Pipeline Summary
 

@@ -1,97 +1,149 @@
-**Pipeline Summary**
+# VariantCalling_Pipeline_TumorNormal
 
-FASTQ → QC → Alignment → BAM processing → Variant calling → Filtering → Annotation → Visualization → Automation 
+## Pipeline Summary
 
-**VariantCalling_Pipeline_TumorNormal**
-Hybrid pipeline (Bash + Python) for tumor–normal paired variant calling, annotation, and visualization.
+**FASTQ → QC → Alignment → BAM Processing → Variant Calling → Filtering → Annotation → Snakemake Automation**
 
-This repository provides a modular and reproducible workflow for detecting, filtering, annotating, and visualizing somatic and germline variants from next-generation sequencing (NGS) data. The project integrates standard variant calling tools with Python-based downstream analysis and visualization.
+**VariantCalling_Pipeline_TumorNormal** is a hybrid Bash-based bioinformatics pipeline for next-generation sequencing (NGS) read processing, variant calling, filtering, and functional annotation, with workflow automation using Snakemake.
 
-**Project Scope**
+This repository demonstrates a modular and reproducible variant analysis workflow using standard bioinformatics tools. The current implementation uses paired-end sequencing reads from a single sample and focuses on chromosome 22.
 
-A modular and reproducible Python-based pipeline for variant calling, filtering, annotation, and visualization of next-generation sequencing (NGS) data from tumor–normal paired samples.
+## Project Scope
 
-**Dataset Information**
+The long-term objective is to develop a reproducible tumor–normal variant-calling workflow capable of identifying and characterizing somatic and germline variants.
 
-- Data Type: Whole-exome or whole-genome sequencing (FASTQ / BAM / CRAM)
+The current demonstration focuses on single-sample germline variant calling using GATK HaplotypeCaller. The workflow is being developed incrementally, with Snakemake automation added after the individual pipeline steps have been implemented.
 
-- Biological Context: Tumor-normal paired samples
+## Dataset Information
 
-- Source: Public datasets (e.g., TCGA, 1000 Genomes) or custom sequencing experiments
+- **Data Type:** Paired-end FASTQ sequencing reads
+- **Sample:** SRR1518158
+- **Reference Genome:** GRCh37 / hg19
+- **Chromosome:** Chromosome 22
+- **Variant Calling:** GATK HaplotypeCaller
+- **Data Source:** Public sequencing dataset
+- **Note:** Raw sequencing data and large intermediate files are not included in this repository.
 
-- Note: Raw sequencing data are not included in this repository.
+The two FASTQ files represent the forward and reverse reads of one biological sample, not separate tumor and normal samples.
 
-**Research Objective**
+## Research Objective
 
-To identify and characterize candidate somatic and germline variants in tumor–normal paired samples, followed by functional annotation and visualization of mutational patterns using a reproducible computational workflow.
+To establish a reproducible NGS variant analysis workflow that processes sequencing reads, identifies candidate variants, applies quality filters, and annotates variants with gene-level and functional information.
 
+The current single-sample analysis serves as a foundation for future matched tumor–normal somatic variant analysis.
 
-  
+## Bioinformatics Tools
 
-### Bioinformatics Tools
-- FastQC – sequencing quality control
-- BWA-MEM – read alignment
-- SAMtools – BAM processing, sorting, indexing
-- bcftools – variant manipulation and filtering
-- GATK – variant calling and post-processing
-All command-line tools were executed in a Linux environment using WSL2
+- **FastQC** – Sequencing quality control
+- **BWA-MEM** – Read alignment to the reference genome
+- **SAMtools** – BAM sorting, indexing, and alignment statistics
+- **GATK 4** – Variant calling, variant filtering, and functional annotation
+- **Funcotator** – Functional annotation of variants
+- **Snakemake** – Workflow automation and reproducibility
+- **Bash** – Pipeline scripting
 
+All command-line tools were executed in a Linux environment using Windows Subsystem for Linux 2 (WSL2).
 
+## Analysis Workflow
 
-**Analysis Workflow**
+### 1. Preprocessing (`01_Preprocessing.sh`)
 
-1. **Preprocessing (01_Preprocessing.sh)**
+- Quality control of raw FASTQ files
+- Alignment of paired-end reads using BWA-MEM
+- BAM sorting and indexing using SAMtools
+- Duplicate marking using GATK MarkDuplicates
+- Generation of alignment statistics
 
-- Alignment of raw FASTQ files (if required)
+**Output:** Processed and indexed BAM file.
 
-- Sorting and indexing BAM files
+### 2. Variant Calling (`02_VariantCalling.sh`)
 
-2. **Variant Calling (02_VariantCalling.sh)**
+- Variant detection using GATK HaplotypeCaller
+- Generation of raw VCF files
+- Extraction of SNP variants for downstream analysis
 
-- Detection of somatic and germline variants
+**Output:** Raw VCF and SNP VCF files.
 
-- Output: raw VCF files
+### 3. Filtering (`03_Filtering.sh`)
 
-3. **Filtering (03_Filtering.sh)**
+Quality-based filtering of SNPs and indels using GATK.
 
-- Removal of low-quality and low-depth variants
+Filtering criteria include:
 
-**Optional filters:**
+- Quality by Depth (QD)
+- Fisher Strand (FS)
+- Strand Odds Ratio (SOR)
+- Mapping Quality (MQ)
+- Mapping Quality Rank Sum Test (MQRankSum)
+- Read Position Rank Sum Test (ReadPosRankSum)
+- Genotype-level read depth (DP)
+- Genotype quality (GQ)
 
-- Allele frequency
+**Output:**
+- Filtered SNP VCF
+- Filtered indel VCF
+- Filtering summary report
 
-- Strand bias
+### 4. Annotation (`04_Annotation.sh`)
 
-4. **Annotation (04_Annotation.sh)**
+Functional annotation of filtered variants using GATK Funcotator.
 
-- Functional annotation of variants
+Annotation includes:
 
-- Gene context and predicted impact
+- Gene symbols and genomic context
+- Variant classification
+- Transcript information
+- Coding DNA and protein changes, when applicable
+- ClinVar and other available annotation fields
 
-- Integration with annotation tools (ANNOVAR / VEP)
+The annotated VCF files are also converted into tabular output using GATK VariantsToTable.
 
-5. **Visualization (05_Visualization.sh)**
+**Output:**
+- Annotated SNP VCF
+- Annotated indel VCF
+- SNP annotation table
+- Indel annotation table
+- Annotation summary report
 
-- Variant type distribution (SNV vs Indel)
+### 5. Snakemake Automation
 
-- Variant counts per sample
+The individual Bash scripts are being integrated into a Snakemake workflow.
 
-- Mutational spectra
+The automation workflow will:
 
-- Top mutated genes
+- Execute pipeline steps in the correct order
+- Track input and output dependencies
+- Avoid rerunning completed steps when outputs are up to date
+- Support reproducible execution
+- Organize the workflow through a central Snakefile and configuration file
 
-6.  **Snakemake Automation Workflow**
+**Planned output:** An automated end-to-end workflow for preprocessing, variant calling, filtering, and annotation.
 
-- Automate the complete workflow
+## Repository Structure
 
-**Repository Structure**
-```
+```text
+VariantCalling_Pipeline_TumorNormal/
+│
 ├── scripts/
 │   ├── 01_Preprocessing.sh
 │   ├── 02_VariantCalling.sh
 │   ├── 03_Filtering.sh
-│   ├── 04_Annotation.sh
-│   └── 05_Visualization.sh
+│   └── 04_Annotation.sh
+|   └── 05_Snakemake Automation
+│
+├── workflow/
+│   └── Snakefile
+│
+├── config/
+│   └── config.yaml
+│
+├── summaries/
+│   ├── filtering_summary.txt
+│   └── annotation_summary.txt
+│
+├── tables/
+│   ├── output_snp.table
+│   └── output_indel.table
 │
 ├── data/
 │   ├── raw/
@@ -99,68 +151,75 @@ All command-line tools were executed in a Linux environment using WSL2
 │
 ├── figures/
 │
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Outputs
 
 The pipeline generates:
 
-- Raw and filtered VCF files
-- Annotated variant tables
-- QC metrics (alignment statistics, flagstat reports)
-- Variant distribution plots
-- Mutation summaries (SNVs, indels, gene-level variation)
+- Processed and indexed BAM files
+- Raw variant VCF files
+- Filtered SNP and indel VCF files
+- Functionally annotated VCF files
+- SNP and indel annotation tables
+- Alignment and filtering statistics
+- Filtering and annotation summary reports
 
+## Example Results
 
-**Example Results (Demonstration)**
+The current filtering stage produced:
 
-(These values are illustrative and will vary depending on dataset, coverage, and reference genome)
+| Variant category | Retained variants |
+|---|---:|
+| SNPs | 817 |
+| Indels | 155 |
+| Total | 972 |
 
-- Total variants detected: ~10,000
+The SNP annotation workflow successfully annotated 817 SNP records using Funcotator.
 
-- High-confidence variants: ~3,000
+These results represent the current chromosome 22 demonstration dataset. They should not be interpreted as a comprehensive or high-confidence biological variant profile.
 
-- Genes affected: ~1,000+
+**Important:** Site-level filtering and genotype-level filtering are distinct. The retained VCF record counts do not establish that every genotype passed the DP and GQ thresholds.
 
+## Limitations
 
+- The current implementation processes one sequencing sample rather than a matched tumor–normal pair.
+- GATK HaplotypeCaller is used for germline variant calling; somatic calling requires a matched tumor–normal workflow, for example using GATK Mutect2.
+- Analysis is restricted to chromosome 22.
+- Only a subset of sequencing spots was downloaded for this demonstration.
+- Mapping rate was approximately 2.02% in the current alignment, which may reflect the restricted reference and dataset selection.
+- The limited coverage and restricted genomic scope mean that results should not be used for robust biological conclusions.
+- Variant calling accuracy depends on sequencing depth, read quality, reference compatibility, and other experimental factors.
+- Functional annotation depends on the availability and version of external annotation databases.
 
-**Limitations**
+## Future Directions
 
-- Variant calling accuracy depends on sequencing depth and tumor purity
-
-- Annotation relies on external databases that may be incomplete
-
-- Pipeline is optimized for small-to-medium datasets and may require scaling for large cohorts
-
-**Future Directions**
-
-- Integration with cohort-level analyses
-
-- Multi-sample joint variant calling
-
+- Extend analysis to additional chromosomes or the whole genome
+- Implement matched tumor–normal somatic variant calling using GATK Mutect2
+- Multi-sample variant analysis
 - Copy number variation (CNV) analysis
+- Variant visualization and mutational profiling
+- Integration with transcriptomic and multi-omics datasets
 
-- Interactive dashboards (Plotly / Dash)
+## Data Availability
 
-- Integration with transcriptomic or multi-omics datasets
+Raw sequencing data should be obtained from the relevant public repository or supplied by the user.
 
-**Data Availability**
+Large raw sequencing files, reference genome files, intermediate BAM files, and generated VCF files are not included in this repository.
 
-- Raw sequencing data should be obtained from public repositories or user datasets
+Processed outputs and analysis summaries are generated during pipeline execution.
 
-- Processed outputs are generated and stored in data/processed/
-
-**Computational Environment**
+## Computational Environment
 
 This pipeline was developed and executed using:
 
 - Windows 11
-- Windows Subsystem for Linux (WSL2)
-- Ubuntu Linux environment
+- Windows Subsystem for Linux 2 (WSL2)
+- Ubuntu Linux
+- GATK 4.6.2.0
+- R / Python where applicable
 
-This setup enables execution of standard Linux-based bioinformatics tools on a Windows system.
-
-
-
+The WSL2 environment enables execution of standard Linux-based bioinformatics tools on a Windows system.
 

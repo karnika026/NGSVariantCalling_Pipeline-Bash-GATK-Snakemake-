@@ -29,6 +29,7 @@ To identify and characterize candidate somatic and germline variants in tumor–
 
 ### Programming Language
 - Python ≥ 3.8
+  
 
 ### Python Libraries
 - pysam – BAM/SAM file processing
@@ -87,6 +88,10 @@ All command-line tools were executed in a Linux environment using WSL2
 - Mutational spectra
 
 - Top mutated genes
+
+6.  **Snakemake Automation Workflow**
+
+- Automate the complete workflow
 
 **Repository Structure**
 ```

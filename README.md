@@ -1,6 +1,6 @@
 **Pipeline Summary**
 
-FASTQ → QC → Alignment → BAM processing → Variant calling → Filtering → Annotation → Visualization
+FASTQ → QC → Alignment → BAM processing → Variant calling → Filtering → Annotation → Visualization → Automation 
 
 **VariantCalling_Pipeline_TumorNormal**
 Hybrid pipeline (Bash + Python) for tumor–normal paired variant calling, annotation, and visualization.
@@ -25,17 +25,8 @@ A modular and reproducible Python-based pipeline for variant calling, filtering,
 
 To identify and characterize candidate somatic and germline variants in tumor–normal paired samples, followed by functional annotation and visualization of mutational patterns using a reproducible computational workflow.
 
-**Tools & Packages**
 
-### Programming Language
-- Python ≥ 3.8
   
-
-### Python Libraries
-- pysam – BAM/SAM file processing
-- cyvcf2 / PyVCF – VCF parsing
-- pandas, numpy – data manipulation
-- matplotlib, seaborn – data visualization
 
 ### Bioinformatics Tools
 - FastQC – sequencing quality control
@@ -61,7 +52,7 @@ All command-line tools were executed in a Linux environment using WSL2
 
 - Output: raw VCF files
 
-3. **Filtering (03_Filtering.py)**
+3. **Filtering (03_Filtering.sh)**
 
 - Removal of low-quality and low-depth variants
 
@@ -71,7 +62,7 @@ All command-line tools were executed in a Linux environment using WSL2
 
 - Strand bias
 
-4. **Annotation (04_Annotation.py)**
+4. **Annotation (04_Annotation.sh)**
 
 - Functional annotation of variants
 
@@ -79,7 +70,7 @@ All command-line tools were executed in a Linux environment using WSL2
 
 - Integration with annotation tools (ANNOVAR / VEP)
 
-5. **Visualization (05_Visualization.py)**
+5. **Visualization (05_Visualization.sh)**
 
 - Variant type distribution (SNV vs Indel)
 
@@ -97,10 +88,10 @@ All command-line tools were executed in a Linux environment using WSL2
 ```
 ├── scripts/
 │   ├── 01_Preprocessing.sh
-│   ├── 02_VariantCalling.py
-│   ├── 03_Filtering.py
-│   ├── 04_Annotation.py
-│   └── 05_Visualization.py
+│   ├── 02_VariantCalling.sh
+│   ├── 03_Filtering.sh
+│   ├── 04_Annotation.sh
+│   └── 05_Visualization.sh
 │
 ├── data/
 │   ├── raw/

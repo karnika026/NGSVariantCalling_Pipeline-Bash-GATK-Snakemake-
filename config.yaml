@@ -1,0 +1,20 @@
+
+# Sample information
+sample: "SRR1518158"
+
+# Paired-end FASTQ files
+fastq_r1: "/mnt/c/Users/Desktop/figures/tmp/sra/SRR1518158_1.fastq"
+fastq_r2: "/mnt/c/Users/Desktop/figures/tmp/sra/SRR1518158_2.fastq"
+
+# Reference genome
+reference: "/mnt/c/Users/Desktop/figures/tmp/Referencefile/chr22.fa"
+reference_version: "hg19"
+
+# Funcotator resources
+funcotator_data: "/mnt/c/Users/Desktop/figures/tmp/Referencefile/Funcotator/funcotator_dataSources.v1.8.hg19.20230908g"
+
+# Output directory
+results: "results"
+
+# Computational settings
+threads: 4

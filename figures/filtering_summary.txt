@@ -1,0 +1,69 @@
+
+==================================================
+          VARIANT FILTERING SUMMARY
+==================================================
+
+Project: VariantCalling_Pipeline_TumorNormal
+Sample: SRR1518158
+Reference: GRCh37 / hg19
+Chromosome: 22
+
+--------------------------------------------------
+1. VARIANT COUNTS
+--------------------------------------------------
+
+Variant Type       Initial       Retained
+--------------------------------------------------
+SNPs                 891            817
+Indels                NA            155
+--------------------------------------------------
+Total retained variants: 972
+
+SNPs not retained: 74
+Indels not retained: To be determined
+
+SNP retention rate: 91.69%
+
+--------------------------------------------------
+2. SNP FILTERING CRITERIA
+--------------------------------------------------
+
+Quality by Depth (QD):             >= 2.0
+Fisher Strand (FS):                <= 60.0
+Mapping Quality (MQ):              >= 40.0
+Strand Odds Ratio (SOR):            <= 3.0
+Mapping Quality Rank Sum:           >= -12.5
+Read Position Rank Sum:             >= -8.0
+Read Depth (DP):                    >= 10
+Genotype Quality (GQ):              >= 10
+
+--------------------------------------------------
+3. INDEL FILTERING CRITERIA
+--------------------------------------------------
+
+Quality by Depth (QD):             >= 2.0
+Fisher Strand (FS):                <= 200.0
+Strand Odds Ratio (SOR):            <= 10.0
+Read Position Rank Sum:             >= -20.0
+Read Depth (DP):                    >= 10
+Genotype Quality (GQ):              >= 10
+
+--------------------------------------------------
+4. OUTPUT FILES
+--------------------------------------------------
+
+filtered_snps.vcf
+filtered_indels.vcf
+analysis_ready_snps.vcf
+analysis_ready_indels.vcf
+
+--------------------------------------------------
+5. SOFTWARE
+--------------------------------------------------
+
+GATK VariantFiltration
+GATK SelectVariants
+
+==================================================
+             END OF SUMMARY
+==================================================
